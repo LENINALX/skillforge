@@ -2,33 +2,42 @@ import { useState } from 'react'
 import { supabase } from '../supabaseClient'
 import Logo from './Logo'
 
-export default function AuthScreen() {
+export default function AuthScreen({ initialError = '' }) {
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
-  const [msg, setMsg] = useState(null)
+  const [msg, setMsg] = useState(initialError ? { type: 'error', text: initialError } : null)
   const [busy, setBusy] = useState(false)
 
   const submit = async () => {
+    if (!email.trim() || !password) {
+      setMsg({ type: 'error', text: 'Escribe tu correo y contraseña para continuar.' })
+      return
+    }
     setBusy(true)
     setMsg(null)
-    let error
-    if (mode === 'login') {
-      ;({ error } = await supabase.auth.signInWithPassword({ email, password }))
-    } else {
-      const res = await supabase.auth.signUp({
-        email,
-        password,
-        options: { data: { username: username || email.split('@')[0] } },
-      })
-      error = res.error
-      if (!error && !res.data.session) {
-        setMsg({ type: 'ok', text: 'Cuenta creada. Revisa tu correo para confirmarla (o desactiva "Confirm email" en Supabase).' })
+    try {
+      let error
+      if (mode === 'login') {
+        ;({ error } = await supabase.auth.signInWithPassword({ email: email.trim(), password }))
+      } else {
+        const res = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { username: username.trim() || email.split('@')[0] } },
+        })
+        error = res.error
+        if (!error && !res.data.session) {
+          setMsg({ type: 'ok', text: 'Cuenta creada. Revisa tu correo para confirmarla.' })
+        }
       }
+      if (error) setMsg({ type: 'error', text: error.message })
+    } catch (error) {
+      setMsg({ type: 'error', text: error.message || 'No se pudo conectar con Supabase. Revisa tu conexión e inténtalo de nuevo.' })
+    } finally {
+      setBusy(false)
     }
-    if (error) setMsg({ type: 'error', text: error.message })
-    setBusy(false)
   }
 
   return (
@@ -48,9 +57,10 @@ export default function AuthScreen() {
         {mode === 'signup' && (
           <input placeholder="Nombre de jugador" value={username} onChange={(e) => setUsername(e.target.value)} />
         )}
-        <input type="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input type="email" autoComplete="email" placeholder="Correo" value={email} onChange={(e) => setEmail(e.target.value)} />
         <input
           type="password"
+          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
           placeholder="Contraseña (mínimo 6 caracteres)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

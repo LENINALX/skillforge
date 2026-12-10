@@ -1,12 +1,12 @@
 import Logo from './Logo'
 
 const ITEMS = [
-  { id: 'inicio', label: 'Inicio', icon: '🏠' },
-  { id: 'misiones', label: 'Mis Misiones', icon: '🎯' },
-  { id: 'perfil', label: 'Mi Perfil', icon: '👤' },
-  { id: 'ranking', label: 'Ranking', icon: '🏆' },
-  { id: 'logros', label: 'Logros', icon: '🎖️' },
-  { id: 'config', label: 'Configuración', icon: '⚙️' },
+  { id: 'inicio', label: 'Inicio', icon: '⌂' },
+  { id: 'misiones', label: 'Mis Misiones', icon: '◎' },
+  { id: 'perfil', label: 'Mi Perfil', icon: '♟' },
+  { id: 'ranking', label: 'Ranking', icon: '♜' },
+  { id: 'logros', label: 'Logros', icon: '✦' },
+  { id: 'config', label: 'Configuración', icon: '⚙' },
 ]
 
 export default function Sidebar({ page, setPage }) {

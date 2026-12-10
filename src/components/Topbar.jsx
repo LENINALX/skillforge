@@ -11,11 +11,11 @@ export default function Topbar({ query, setQuery, profile, onLogout }) {
         />
       </label>
       <div className="topbar-right">
-        <button className="bell" aria-label="Notificaciones">🔔<i /></button>
+        <button className="bell" aria-label="Notificaciones">♧<i /></button>
         <div className="user-chip">
           <span className="avatar">{initial}</span>
           <strong>{profile.username}</strong>
-          <button className="logout" onClick={onLogout} title="Cerrar sesión">Salir</button>
+          <button className="logout" onClick={onLogout} title="Cerrar sesión" aria-label="Cerrar sesión">⌄</button>
         </div>
       </div>
     </header>

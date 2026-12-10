@@ -28,7 +28,8 @@ export default function Dashboard({ user }) {
     else notify(res.message, 'error')
   }
 
-  if (game.loading || !game.profile) return <div className="splash">Forjando tu perfil…</div>
+  if (game.loading) return <div className="splash">Forjando tu perfil…</div>
+  if (!game.profile) return <div className="config-error"><div className="config-error-card"><strong>No se pudo cargar tu perfil</strong><p>{game.loadError || 'Comprueba que la tabla profiles y sus políticas estén creadas en Supabase.'}</p><button className="btn primary" onClick={() => window.location.reload()}>Volver a intentar</button><button className="link" onClick={() => supabase.auth.signOut()}>Cerrar sesión</button></div></div>
 
   const shared = { ...game, user, query, onComplete, setPage, notify }
 

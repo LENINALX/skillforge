@@ -9,6 +9,7 @@ export function useGame(user) {
   const [done, setDone] = useState([]) // [{mission_id, completed_at, missions:{xp}}]
   const [ranking, setRanking] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   const loadRanking = useCallback(async () => {
     const { data } = await supabase
@@ -37,8 +38,13 @@ export function useGame(user) {
   useEffect(() => {
     let active = true
     ;(async () => {
-      await Promise.all([loadMine(), loadRanking()])
-      if (active) setLoading(false)
+      try {
+        await Promise.all([loadMine(), loadRanking()])
+      } catch (error) {
+        if (active) setLoadError(error.message || 'No se pudieron cargar tus datos.')
+      } finally {
+        if (active) setLoading(false)
+      }
     })()
 
     // Ranking en tiempo real
@@ -89,5 +95,5 @@ export function useGame(user) {
     return i === -1 ? null : i + 1
   }, [ranking, user.id])
 
-  return { profile, missions, done, doneIds, ranking, loading, stats, achievements, myPosition, completeMission }
+  return { profile, missions, done, doneIds, ranking, loading, loadError, stats, achievements, myPosition, completeMission }
 }
