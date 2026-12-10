@@ -5,6 +5,8 @@ import MissionCard from './components/MissionCard'
 import RankingCard from './components/RankingCard'
 import AchievementsCard from './components/AchievementsCard'
 import { ACHIEVEMENTS } from './game'
+import { useState } from 'react'
+import MissionGame from './components/MissionGame'
 
 const sampleProfile = { username: 'Nuevo jugador', level: 12, xp: 1720 }
 const sampleMissions = [
@@ -26,7 +28,9 @@ const sampleStats = { completed: 7, total: 10, level: 12, completedByCategory: {
 const sampleAchievements = ACHIEVEMENTS.map((achievement, i) => ({ ...achievement, unlocked: i < 3 }))
 
 export default function PreviewDashboard({ onStart }) {
+  const [activeMission, setActiveMission] = useState(null)
   const startFromNav = () => onStart()
+  const tryMission = (mission) => setActiveMission(mission)
 
   return (
     <div className="app preview-app">
@@ -69,7 +73,7 @@ export default function PreviewDashboard({ onStart }) {
           <section className="featured">
             <div className="card-head"><h3 className="section-title">🎯 Misiones Destacadas</h3><button className="link" onClick={onStart}>Ver todas →</button></div>
             <div className="mission-row">
-              {sampleMissions.map((mission) => <MissionCard key={mission.id} mission={mission} completed={false} onComplete={onStart} />)}
+              {sampleMissions.map((mission) => <MissionCard key={mission.id} mission={mission} completed={false} onComplete={() => {}} onPlay={tryMission} />)}
             </div>
           </section>
           <div className="bottom-row">
@@ -80,6 +84,7 @@ export default function PreviewDashboard({ onStart }) {
         </div>
         <div className="preview-footer"><span>Tu aventura comienza con un primer paso.</span><button className="btn primary" onClick={onStart}>Iniciar sesión / Crear cuenta</button></div>
       </main>
+      {activeMission && <MissionGame mission={activeMission} onComplete={() => ({ ok: true })} onClose={() => setActiveMission(null)} />}
     </div>
   )
 }

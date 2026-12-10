@@ -1,6 +1,6 @@
 import { DIFFICULTY } from '../game'
 
-export default function MissionCard({ mission, completed, onComplete }) {
+export default function MissionCard({ mission, completed, onComplete, onPlay }) {
   const d = DIFFICULTY[mission.difficulty] || DIFFICULTY.Principiante
   return (
     <article className={`mission ${d.cls} ${completed ? 'is-done' : ''}`}>
@@ -15,7 +15,7 @@ export default function MissionCard({ mission, completed, onComplete }) {
         {completed ? (
           <span className="btn done">✓ Completada</span>
         ) : (
-          <button className="btn primary" onClick={() => onComplete(mission)}>Comenzar ▶</button>
+          <button className="btn primary" onClick={() => onPlay ? onPlay(mission) : onComplete(mission)}>Jugar ▶</button>
         )}
       </div>
     </article>

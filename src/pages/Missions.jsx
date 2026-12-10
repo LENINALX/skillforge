@@ -3,7 +3,7 @@ import MissionCard from '../components/MissionCard'
 
 const CATS = ['Todas', 'Programación', 'Bases de datos', 'IA']
 
-export default function Missions({ missions, doneIds, onComplete, query }) {
+export default function Missions({ missions, doneIds, onComplete, onPlay, query }) {
   const [cat, setCat] = useState('Todas')
   const q = query.trim().toLowerCase()
   const list = missions.filter(
@@ -21,7 +21,7 @@ export default function Missions({ missions, doneIds, onComplete, query }) {
       </div>
       <div className="mission-grid">
         {list.map((m) => (
-          <MissionCard key={m.id} mission={m} completed={doneIds.has(m.id)} onComplete={onComplete} />
+          <MissionCard key={m.id} mission={m} completed={doneIds.has(m.id)} onComplete={onComplete} onPlay={onPlay} />
         ))}
       </div>
       {list.length === 0 && <p className="empty">No hay misiones con ese filtro. Prueba otra categoría o búsqueda.</p>}

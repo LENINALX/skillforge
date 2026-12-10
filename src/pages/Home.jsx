@@ -41,7 +41,7 @@ export default function Home(p) {
         </div>
         <div className="mission-row">
           {featured.map((m) => (
-            <MissionCard key={m.id} mission={m} completed={p.doneIds.has(m.id)} onComplete={p.onComplete} />
+            <MissionCard key={m.id} mission={m} completed={p.doneIds.has(m.id)} onComplete={p.onComplete} onPlay={p.onPlay} />
           ))}
         </div>
       </section>
