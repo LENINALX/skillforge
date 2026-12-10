@@ -274,6 +274,14 @@ nav { display: flex; flex-direction: column; gap: 6px; }
 .game-top h2 { margin-top: 8px; font-size: clamp(1.45rem, 4vw, 2rem); }
 .game-close { width: 38px; height: 38px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; color: #c6c0df; font-size: 1.6rem; line-height: 1; }
 .game-instruction { margin: 20px 0; color: #d6d1ec; line-height: 1.65; }
+.stage-progress { margin-top: 20px; }
+.stage-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #b7b1d2; font-size: .78rem; }
+.stage-meta b { color: #d9c8ff; }
+.stage-track { height: 7px; overflow: hidden; border-radius: 99px; background: #252141; }
+.stage-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22d3ee, #9333ea); transition: width .3s ease; }
+.stage-heading { margin-top: 21px; }
+.stage-heading h3 { margin-top: 5px; font-size: 1.3rem; }
+.stage-type { color: #9b83ff; font-weight: 800; font-size: .68rem; letter-spacing: .1em; }
 .game-options, .order-pieces { display: grid; gap: 10px; }
 .game-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px; border: 1px solid rgba(135, 101, 255, .32); border-radius: 13px; background: #0d1126; text-align: left; line-height: 1.45; transition: .16s ease; }
 .game-option:hover, .game-option.selected { border-color: var(--cyan); background: #101b35; box-shadow: 0 0 20px #22d3ee20; }
@@ -287,6 +295,10 @@ nav { display: flex; flex-direction: column; gap: 6px; }
 .code-piece { padding: 9px 11px; border: 1px solid #2888a0; border-radius: 9px; color: #9eebf7; background: #0b1a2b; font: 600 .82rem ui-monospace, SFMono-Regular, Consolas, monospace; }
 .code-piece:hover { border-color: var(--cyan); background: #10283b; }
 .code-piece.placed { border-color: #7652d2; color: #d4c2ff; background: #1a1234; }
+.match-grid { display: grid; gap: 10px; }
+.match-row { display: grid; grid-template-columns: minmax(100px, .7fr) 1.3fr; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(135, 101, 255, .28); border-radius: 12px; background: #0d1126; }
+.match-row b { color: #d8d1fa; }
+.match-row select { width: 100%; min-width: 0; padding: 10px; border: 1px solid #3d3568; border-radius: 9px; color: var(--text); background: #11142a; }
 .game-result { display: grid; gap: 12px; margin-top: 18px; padding: 14px; border-radius: 12px; line-height: 1.5; }
 .game-result.success { border: 1px solid #238e6a; color: #a7f3d0; background: #0d241e; }
 .game-result.error { border: 1px solid #9c3950; color: #fecdd3; background: #29101a; }
