@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { supabase, supabaseConfigError } from './supabaseClient'
 import AuthScreen from './components/AuthScreen'
 import Dashboard from './Dashboard'
+import PreviewDashboard from './PreviewDashboard'
 
 export default function App() {
   const [session, setSession] = useState(undefined)
   const [authError, setAuthError] = useState('')
+  const [showAuth, setShowAuth] = useState(false)
 
   useEffect(() => {
     if (supabaseConfigError) return
@@ -30,6 +32,8 @@ export default function App() {
 
   if (supabaseConfigError) return <div className="config-error"><div className="config-error-card"><strong>Falta configurar Supabase</strong><p>{supabaseConfigError}</p><small>En Vercel: Settings → Environment Variables. Usa la URL del proyecto y la clave anon/public.</small></div></div>
   if (session === undefined) return <div className="splash">Cargando SkillForge…</div>
-  if (!session) return <AuthScreen initialError={authError} />
+  if (!session) return showAuth
+    ? <AuthScreen initialError={authError} onBack={() => setShowAuth(false)} />
+    : <PreviewDashboard onStart={() => setShowAuth(true)} />
   return <Dashboard user={session.user} />
 }

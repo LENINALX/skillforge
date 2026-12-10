@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../supabaseClient'
 import Logo from './Logo'
 
-export default function AuthScreen({ initialError = '' }) {
+export default function AuthScreen({ initialError = '', onBack }) {
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -44,6 +44,7 @@ export default function AuthScreen({ initialError = '' }) {
     <div className="auth-wrap">
       <div className="auth-hero">
         <Logo />
+        {onBack && <button className="link auth-back" onClick={onBack}>← Volver a la vista previa</button>}
         <h1>Convierte el aprendizaje en una aventura épica 🚀</h1>
         <p>Completa misiones, gana XP, sube de nivel y escala el ranking global.</p>
         <ul>
